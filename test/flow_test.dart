@@ -29,6 +29,11 @@ void main() {
     addTearDown(t.view.reset);
 
     await t.pumpWidget(const LokalinApp());
+    expect(find.text('lokalin'), findsOneWidget); // layar pembuka
+    // logo dimuat dulu (butuh waktu nyata), baru animasi pembuka berjalan
+    await t.runAsync(() => Future.delayed(const Duration(milliseconds: 300)));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 1600));
     await t.pumpAndSettle();
     await t.tap(find.text('Usahaku'));
     await t.pumpAndSettle();

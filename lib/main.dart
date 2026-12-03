@@ -8,6 +8,7 @@ import 'screens/explore.dart';
 import 'screens/home.dart';
 import 'screens/mine.dart';
 import 'screens/saved.dart';
+import 'screens/splash.dart';
 import 'ui/theme.dart';
 
 Future<void> main() async {
@@ -32,7 +33,7 @@ class LokalinApp extends StatelessWidget {
         locale: const Locale('id'),
         supportedLocales: const [Locale('id'), Locale('en')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        home: const Shell(),
+        home: const SplashScreen(next: Shell()),
       );
 }
 
