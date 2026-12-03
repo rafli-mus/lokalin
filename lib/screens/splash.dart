@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ui/stage_gate.dart';
+
 import '../ui/theme.dart';
 
 /// Layar pembuka LOKALIN: motif batik kawung muncul beriak dari tengah,
@@ -30,7 +32,8 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    precacheImage(const AssetImage('assets/images/logo_mark.png'), context).whenComplete(() {
+    // tunggu logo siap DAN demo terlihat di layar (di portofolio demo dimuat lebih awal)
+    Future.wait([precacheImage(const AssetImage('assets/images/logo_mark.png'), context), waitForStage()]).whenComplete(() {
       if (!mounted) return;
       _c.forward();
       Future.delayed(const Duration(milliseconds: 2000), _go);
