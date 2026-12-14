@@ -57,7 +57,12 @@ void main() {
 
     // Langkah 2
     await t.enterText(find.byType(TextField).at(0), 'Jl. Melati 3');
-    await t.tap(find.text('Pilih kecamatan di Banyuwangi'));
+    await t.pumpAndSettle();
+    // ketuk kotak dropdown-nya (teks hint sendiri tidak menerima ketukan)
+    final kecamatan = find.byType(DropdownButtonFormField<String>);
+    await t.ensureVisible(kecamatan);
+    await t.pumpAndSettle();
+    await t.tap(kecamatan);
     await t.pumpAndSettle();
     await t.tap(find.text('Glagah').last);
     await t.pumpAndSettle();
